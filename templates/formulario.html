@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>{{ 'Editar cliente' if edicao else 'Novo cliente' }}</h1>
+<form class="formulario" method="post">
+  <label>Nome completo *
+    <input type="text" name="nome" value="{{ cliente.nome or '' }}" required>
+  </label>
+  <label>E-mail *
+    <input type="email" name="email" value="{{ cliente.email or '' }}" required>
+  </label>
+  <label>CPF/CNPJ *
+    {% if edicao %}
+      <input type="text" value="{{ cliente.documento | documento }}" disabled>
+      <small>O CPF/CNPJ não pode ser alterado.</small>
+    {% else %}
+      <input type="text" name="documento" value="{{ cliente.documento or '' }}" required>
+    {% endif %}
+  </label>
+  <label>Data de nascimento/fundação *
+    <input type="date" name="data_nascimento" value="{{ cliente.data_nascimento or '' }}" required>
+  </label>
+  <label>Telefone
+    <input type="text" name="telefone" value="{{ cliente.telefone or '' }}">
+  </label>
+  <label>Endereço completo
+    <input type="text" name="endereco" value="{{ cliente.endereco or '' }}">
+  </label>
+  {% if edicao %}
+  <label>Status
+    <select name="status">
+      {% for s in status_validos %}
+        <option value="{{ s }}" {{ 'selected' if cliente.status == s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <div class="botoes">
+    <button type="submit">Salvar</button>
+    <a href="{{ url_for('listar_clientes') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

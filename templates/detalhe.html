@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>{{ cliente.nome }}</h1>
+<dl class="detalhe">
+  <dt>Código</dt><dd>{{ cliente.id }}</dd>
+  <dt>E-mail</dt><dd>{{ cliente.email }}</dd>
+  <dt>CPF/CNPJ</dt><dd>{{ cliente.documento | documento }}</dd>
+  <dt>Data de nascimento/fundação</dt><dd>{{ cliente.data_nascimento }}</dd>
+  <dt>Telefone</dt><dd>{{ cliente.telefone or '—' }}</dd>
+  <dt>Endereço</dt><dd>{{ cliente.endereco or '—' }}</dd>
+  <dt>Status</dt><dd><span class="status {{ cliente.status | lower }}">{{ cliente.status }}</span></dd>
+</dl>
+<div class="botoes">
+  <a class="botao" href="{{ url_for('editar_cliente', id_cliente=cliente.id) }}">Editar</a>
+  {% if cliente.status == 'Ativo' %}
+  <form method="post" action="{{ url_for('inativar_cliente', id_cliente=cliente.id) }}">
+    <button type="submit">Inativar</button>
+  </form>
+  {% endif %}
+  <a href="{{ url_for('listar_clientes') }}">Voltar</a>
+</div>
+{% endblock %}
